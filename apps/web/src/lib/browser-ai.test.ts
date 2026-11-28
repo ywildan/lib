@@ -39,10 +39,10 @@ describe('browser-direct AI client', () => {
     const text = new TextEncoder();
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        controller.enqueue(
-          text.encode('data: {"choices":[{"delta":{"content":"Grounded answer"}}]}\n\n')
-        );
-        controller.enqueue(text.encode('data: [DONE]\n\n'));
+        const completion = 'data: {"choices":[{"delta":{"content":"Grounded answer"}}]}\r\n\r\n';
+        controller.enqueue(text.encode(completion.slice(0, -3)));
+        controller.enqueue(text.encode('\n\r'));
+        controller.enqueue(text.encode('\ndata: [DONE]\r\n\r\n'));
         controller.close();
       },
     });

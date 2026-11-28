@@ -290,7 +290,8 @@ export async function streamBrowserDirectChat({
       while (!finished) {
         const { done, value } = await reader.read();
         if (done) break;
-        buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+        buffer += decoder.decode(value, { stream: true });
+        buffer = buffer.replace(/\r\n/g, '\n');
         let boundary = buffer.indexOf('\n\n');
         while (boundary >= 0) {
           processBlock(buffer.slice(0, boundary));
