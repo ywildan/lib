@@ -1,0 +1,22 @@
+{
+  "name": "@studyshelf/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "@noble/hashes": "^1.7.1",
+    "@studyshelf/ai": "*",
+    "@studyshelf/parsers": "*",
+    "@studyshelf/shared": "*",
+    "hono": "^4.7.2",
+    "jszip": "^3.10.1",
+    "zod": "^3.24.2"
+  }
+}

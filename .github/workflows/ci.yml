@@ -1,0 +1,49 @@
+name: StudyShelf CI
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Test & Performance Budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm ci
+      - name: Build workspace packages & apps
+        run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Check bundle performance budgets (JS <= 150 KB, CSS <= 30 KB gzip)
+        run: npm run check:budget
+      - name: Run unit, integration, authorization & a11y tests
+        run: npm test
+
+  e2e:
+    name: Playwright E2E & Accessibility
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Install dependencies & Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Build application
+        run: npm run build
+      - name: Run Playwright E2E & axe-core checks
+        run: npm run test:e2e

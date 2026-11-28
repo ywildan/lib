@@ -1,0 +1,46 @@
+{
+  "name": "studyshelf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyShelf — Lightweight Student Course Library with an AI Study Assistant",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@studyshelf/server",
+    "dev:web": "npm run dev --workspace=@studyshelf/web",
+    "build": "npm run build --workspace=@studyshelf/shared && npm run build --workspace=@studyshelf/parsers && npm run build --workspace=@studyshelf/ai && npm run build --workspace=@studyshelf/web && npm run build --workspace=@studyshelf/server",
+    "check:budget": "node scripts/check-bundle-budget.mjs",
+    "typecheck": "tsc -b packages/shared packages/parsers packages/ai apps/server apps/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "seed": "node --experimental-strip-types scripts/seed.ts",
+    "mock-ai": "node --experimental-strip-types scripts/mock-ai-server.ts",
+    "start": "node apps/server/dist/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.51.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "axe-core": "^4.10.2",
+    "happy-dom": "^17.1.0",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "vitest": "^3.0.6"
+  }
+}
