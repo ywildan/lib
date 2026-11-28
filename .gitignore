@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Local runtime data & storage
+data/
+*.db
+*.db-shm
+*.db-wal
+uploads/
+/storage/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+
+# OS & Editor
+.DS_Store
+*.log
